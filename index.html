@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT & Systèmes Embarqués | Formation Professionnelle</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            '50': '#eff6ff', '100': '#dbeafe', '200': '#bfdbfe', '300': '#93c5fd', '400': '#60a5fa', '500': '#3b82f6', '600': '#2563eb', '700': '#1d4ed8', '800': '#1e40af', '900': '#1e3a8a', '950': '#172554',
+                        },
+                        accent: {
+                            '500': '#f59e0b', '600': '#d97706',
+                        }
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.8)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop');
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+
+    <header id="header"
+        class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-primary-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M8.288 15.043A5.25 5.25 0 0 1 7.5 15h-3a5.25 5.25 0 0 0-5.25 5.25v3.375c0 .621.504 1.125 1.125 1.125h20.25c.621 0 1.125-.504 1.125-1.125v-3.375a5.25 5.25 0 0 0-5.25-5.25h-3a5.25 5.25 0 0 1-.788.043m-1.572.012A5.25 5.25 0 0 1 9.75 15h4.5a5.25 5.25 0 0 1 4.5 4.5v3.375m-16.5 0a5.25 5.25 0 0 0 5.25-5.25h3a5.25 5.25 0 0 0 5.25 5.25m-16.5 0h16.5m-16.5 0H3.375c-.621 0-1.125-.504-1.125-1.125v-3.375c0-.98 1.14-1.85 2.813-2.148A5.25 5.25 0 0 1 7.5 15h3a5.25 5.25 0 0 1 5.25 5.25v3.375c0 .621-.504 1.125-1.125 1.125h-1.5c-.621 0-1.125-.504-1.125-1.125v-3.375a5.25 5.25 0 0 0-5.25-5.25h-3a5.25 5.25 0 0 0-5.25 5.25v3.375c0 .621.504 1.125 1.125 1.125H1.5" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M15.628 3.372a4.5 4.5 0 0 1 4.906 5.216l-1.132 4.526a.75.75 0 0 1-1.45-.364l1.132-4.526a3 3 0 0 0-3.27-3.478l-.385.068a.75.75 0 0 1-.84-.84l.068-.385a4.5 4.5 0 0 1 1.27-2.457zM12 3a.75.75 0 0 1 .75.75v6a.75.75 0 0 1-1.5 0v-6A.75.75 0 0 1 12 3zM8.372 3.372a4.5 4.5 0 0 0-4.906 5.216l1.132 4.526a.75.75 0 0 0 1.45-.364L4.916 8.22a3 3 0 0 1 3.27-3.478l.385.068a.75.75 0 0 0 .84-.84l-.068-.385a4.5 4.5 0 0 0-1.27-2.457z" />
+                </svg>
+                <span class="font-extrabold text-xl text-primary-800 tracking-tight">IoT Nexus</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#features"
+                    class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Fonctionnalités</a>
+                <a href="cours.html" class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Nos
+                    Cours</a>
+                <a href="projets.html"
+                    class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Projets</a>
+                <a href="contact.html"
+                    class="text-gray-600 hover:text-primary-700 font-medium transition-colors">Contact</a>
+            </nav>
+            <div class="hidden md:block">
+                <button id="openModalBtnDesktop"
+                    class="bg-primary-700 text-white font-bold py-2 px-5 rounded-full hover:bg-primary-800 transition-transform transform hover:scale-105">
+                    S’inscrire
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-3 bg-white/80 backdrop-blur-lg">
+            <a href="#features" class="block text-gray-600 hover:text-primary-700 font-medium">Fonctionnalités</a>
+            <a href="cours.html" class="block text-gray-600 hover:text-primary-700 font-medium">Nos Cours</a>
+            <a href="projets.html" class="block text-gray-600 hover:text-primary-700 font-medium">Projets</a>
+            <a href="contact.html" class="block text-gray-600 hover:text-primary-700 font-medium">Contact</a>
+            <button id="openModalBtnMobile"
+                class="w-full mt-4 bg-primary-700 text-white font-bold py-3 px-5 rounded-full hover:bg-primary-800 transition-colors">
+                S’inscrire
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-bg bg-cover bg-center h-screen flex items-center justify-center pt-20">
+            <div class="text-center text-white px-6">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 reveal">Plongez dans l'Univers de
+                    l'IoT et des Systèmes Embarqués</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-300 mb-8 reveal"
+                    style="transition-delay: 200ms;">
+                    Apprenez, explorez et construisez des projets concrets. Rejoignez la communauté des innovateurs de
+                    demain et façonnez le futur de la technologie.
+                </p>
+                <a href="#features"
+                    class="font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105 inline-block reveal bg-gradient-to-r from-accent-500 to-accent-600 text-primary-950 hover:shadow-lg"
+                    style="transition-delay: 400ms;">
+                    Commencer l'Aventure
+                </a>
+            </div>
+        </section>
+
+        <section id="features" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 reveal">Pourquoi apprendre avec nous ?</h2>
+                    <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto reveal" style="transition-delay: 200ms;">Une
+                        approche pédagogique conçue pour votre succès.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal"
+                        style="transition-delay: 300ms;">
+                        <div
+                            class="bg-primary-100 text-primary-700 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Cours Interactifs</h3>
+                        <p class="text-gray-600 leading-relaxed">Des cours clairs, modernes et accessibles aux étudiants
+                            débutants comme avancés, avec des quiz et des exercices pratiques.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal"
+                        style="transition-delay: 400ms;">
+                        <div
+                            class="bg-primary-100 text-primary-700 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Projets Pratiques</h3>
+                        <p class="text-gray-600 leading-relaxed">Mettez les mains dans le code et l'électronique avec
+                            des projets IoT réels qui construisent un portfolio solide.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 reveal"
+                        style="transition-delay: 500ms;">
+                        <div
+                            class="bg-primary-100 text-primary-700 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m-7.5-2.962a3.75 3.75 0 0 1-4.134-4.134 3.75 3.75 0 0 1 4.134-4.134 3.75 3.75 0 0 1 4.134 4.134 3.75 3.75 0 0 1-4.134 4.134zM12 12.75h.008v.008H12v-.008z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 15a3.75 3.75 0 0 0 0 7.5 3.75 3.75 0 0 0 0-7.5zM12 12.75h.008v.008H12v-.008z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3.75 12a8.25 8.25 0 0 1 14.59 4.143 3.75 3.75 0 0 0-8.33 0A8.25 8.25 0 0 1 3.75 12z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-gray-900">Communauté Active</h3>
+                        <p class="text-gray-600 leading-relaxed">Échangez avec d'autres étudiants, posez vos questions à
+                            des experts et partagez vos réalisations sur notre forum dédié.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-primary-800">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 reveal">Prêt à construire le futur ? </h2>
+                <p class="text-lg text-primary-200 mb-8 max-w-2xl mx-auto reveal" style="transition-delay: 200ms;">
+                    N'attendez plus. Accédez à nos cours, lancez-vous dans nos projets et commencez à construire les
+                    objets connectés de demain, dès aujourd'hui.</p>
+                <button id="openModalBtnCTA"
+                    class="bg-accent-500 text-primary-950 font-bold py-3 px-8 rounded-full text-lg hover:bg-accent-600 transition-all transform hover:scale-105 inline-block reveal"
+                    style="transition-delay: 400ms;">
+                    S'inscrire Maintenant
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="font-bold text-lg mb-4">IoT Nexus</h4>
+                    <p class="text-gray-400">Façonner l'avenir de la technologie connectée, une ligne de code à la fois.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Navigation</h4>
+                    <ul>
+                        <li class="mb-2"><a href="index.html"
+                                class="hover:text-accent-500 transition-colors">Accueil</a></li>
+                        <li class="mb-2"><a href="cours.html" class="hover:text-accent-500 transition-colors">Cours</a>
+                        </li>
+                        <li class="mb-2"><a href="projets.html"
+                                class="hover:text-accent-500 transition-colors">Projets</a></li>
+                        <li class="mb-2"><a href="contact.html"
+                                class="hover:text-accent-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Légal</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="hover:text-accent-500 transition-colors">Mentions
+                                Légales</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-accent-500 transition-colors">Politique de
+                                confidentialité</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent-500 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M12 2C6.477 2 2 6.477 2 12.011c0 4.432 2.865 8.18 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.011C22 6.477 17.523 2 12 2z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 IoT Nexus | Créé pour les passionnés de technologie.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden">
+        <div id="modal-content"
+            class="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full text-center transform transition-all opacity-0 -translate-y-10">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-amber-100 mb-5">
+                <svg class="h-10 w-10 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.354a15.054 15.054 0 0 1-4.5 0M14.25 4.975a3 3 0 0 0-2.25-1.005 3 3 0 0 0-2.25 1.005M12 3.75a3 3 0 0 1 3 3v.006A3 3 0 0 1 12 9.75v-.006a3 3 0 0 1-3-3V6.75a3 3 0 0 1 3-3Z" />
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900">Bientôt Disponible !</h3>
+            <p class="text-gray-600 mt-4 mb-6">Nos inscriptions ne sont pas encore ouvertes. Laissez-nous votre email et
+                nous vous préviendrons en priorité !</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="email" placeholder="votre.email@exemple.com"
+                    class="flex-grow w-full px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <button
+                    class="bg-primary-700 text-white font-bold py-2 px-5 rounded-md hover:bg-primary-800 transition-colors whitespace-nowrap">Me
+                    prévenir</button>
+            </div>
+            <button id="closeModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const header = document.getElementById('header');
+            const navLinks = document.querySelectorAll('#mobile-menu a');
+
+            // --- Mobile Menu Toggle ---
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Close mobile menu on link click ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // --- Header style on scroll ---
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-2', 'shadow-md');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('py-2', 'shadow-md');
+                    header.classList.add('py-4');
+                }
+            });
+
+            // --- Scroll Animations ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // --- Modal Logic ---
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modal-content');
+            const openModalBtns = document.querySelectorAll('[id^="openModalBtn"]');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function openModal() {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('opacity-0', '-translate-y-10');
+                    modalContent.classList.add('opacity-100', 'translate-y-0');
+                }, 10);
+            }
+
+            function closeModal() {
+                modalContent.classList.add('opacity-0', '-translate-y-10');
+                modalContent.classList.remove('opacity-100', 'translate-y-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+
+            openModalBtns.forEach(btn => btn.addEventListener('click', openModal));
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target.id === 'modal') {
+                    closeModal();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
